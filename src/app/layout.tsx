@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { Inter } from "next/font/google";
 import "./globals.css";
 import ClientBody from "./ClientBody";
 import SessionWrapper from "@/components/SessionWrapper";
@@ -6,6 +7,12 @@ import { Toaster } from "react-hot-toast"
 import Script from "next/script"
 import { CookieConsentProvider } from "@/contexts/CookieConsentContext";
 import CookieConsent from "@/components/CookieConsent";
+
+const inter = Inter({
+  subsets: ["latin"],
+  variable: "--font-inter",
+  display: "swap",
+});
 
 export const metadata: Metadata = {
   title: "WallTik - TikTok Shop Automation Software | Multi-Platform E-commerce Management",
@@ -15,9 +22,20 @@ export const metadata: Metadata = {
   creator: "WallTik",
   publisher: "WallTik",
   metadataBase: new URL('https://walltik.com'),
+  icons: {
+    icon: [
+      { url: "/favicon.svg", type: "image/svg+xml" },
+      { url: "/favicon-32x32.png", sizes: "32x32", type: "image/png" },
+      { url: "/favicon-16x16.png", sizes: "16x16", type: "image/png" },
+      { url: "/favicon.ico" },
+    ],
+    shortcut: "/favicon.ico",
+    apple: [{ url: "/apple-touch-icon.png", sizes: "180x180" }],
+  },
   alternates: {
     canonical: '/',
   },
+
   openGraph: {
     title: "WallTik - TikTok Shop Automation & E-commerce Management Software",
     description: "All-in-one platform to automate your TikTok Shop, Amazon, and eBay businesses. AI-powered tools for inventory, orders, and product sourcing.",
@@ -59,8 +77,8 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en">
-      <body suppressHydrationWarning className="antialiased">
+    <html lang="en" className={inter.variable}>
+      <body suppressHydrationWarning className="font-sans antialiased">
         <CookieConsentProvider>
           <SessionWrapper>
             <ClientBody>{children}</ClientBody>

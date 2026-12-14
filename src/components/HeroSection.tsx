@@ -1,131 +1,175 @@
-"use client";
+'use client';
 
 import { Button } from '@/components/ui/button';
-import { useState, useEffect } from 'react';
+import { Play } from 'lucide-react';
+import { useEffect, useState } from 'react';
+import DashboardPreview from '@/components/DashboardPreview';
 
+const APP_URL = process.env.NEXT_PUBLIC_APP_URL || 'https://app.walltik.com';
 
-type HeroTitle = {
-    title1: string;
-    title2: string;
-    title3: string;
-    description: string;
-    image: string;
-    url: string;
-    button: string;
-}
+type HeroSlide = {
+  title1: string;
+  title2: string;
+  title3: string;
+  description: string;
+  image: string;
+  url: string;
+  button: string;
+};
 
 type HeroSectionProps = {
-    slides: HeroTitle[]
-}
+  slides?: HeroSlide[];
+};
 
 export default function HeroSection({ slides }: HeroSectionProps) {
-    const [currentSlideIndex, setCurrentSlideIndex] = useState(0);
+  if (slides && slides.length > 0) {
+    return <SlideHero slides={slides} />;
+  }
 
-    useEffect(() => {
-        // Only set up interval if slides exist and have length
-        if (!slides || slides.length === 0) return;
-        
-        const interval = setInterval(() => {
-            setCurrentSlideIndex((prevIndex) => 
-                (prevIndex + 1) % slides.length
-            );
-        }, 5000); // Change slide every 5 seconds
+  return <HomeHero />;
+}
 
-        return () => clearInterval(interval);
-    }, [slides]);
+function HomeHero() {
+  const goToApp = () => {
+    window.location.href = APP_URL;
+  };
 
-    const currentSlide = slides && slides[currentSlideIndex];
+  return (
+    <section className="relative overflow-hidden bg-white pb-8 pt-16 sm:pt-20 lg:pt-24">
+      <div className="pointer-events-none absolute inset-x-0 top-0 h-[520px] bg-[radial-gradient(ellipse_at_top,_rgba(245,245,247,0.9)_0%,_rgba(255,255,255,0)_70%)]" />
 
-    if (!slides || slides.length === 0 || !currentSlide) {
-        return <div>No slides available</div>;
-    }
+      <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        <div className="mx-auto max-w-3xl text-center">
+          <div className="mb-6 inline-flex items-center rounded-full border border-black/[0.06] bg-wt-surface px-3.5 py-1.5 text-[11px] font-medium tracking-[0.04em] text-wt-muted sm:text-[12px]">
+            WALLTIK OS 2.0 • TIKTOK SHOP US DROPSHIPPING ENGINE
+          </div>
 
-    return (
-        <div className="relative overflow-hidden">
-            <div 
-                className="flex transition-transform duration-1000 ease-in-out"
-                style={{ transform: `translateX(-${currentSlideIndex * 100}%)` }}
+          <h1 className="display-tight text-4xl font-semibold tracking-[-0.03em] text-wt-ink sm:text-5xl lg:text-[64px]">
+            Scale your TikTok Shop US.
+            <span className="mt-1 block text-wt-muted sm:mt-2">Zero manual fulfillment.</span>
+          </h1>
+
+          <p className="mx-auto mt-6 max-w-2xl text-base leading-relaxed text-wt-muted sm:text-lg">
+            Seamlessly import products from Amazon &amp; eBay into{' '}
+            <span className="font-medium text-wt-ink">app.walltik.com</span>, guard price &amp; stock in real time,
+            and auto-fulfill cross-border orders with tracking updates at scale.
+          </p>
+
+          <div className="mt-8 flex flex-col items-center justify-center gap-3 sm:flex-row">
+            <Button
+              size="lg"
+              className="h-12 rounded-full bg-black px-7 text-[15px] font-medium text-white shadow-wt-sm transition-all hover:-translate-y-0.5 hover:bg-black hover:shadow-wt-lift"
+              onClick={goToApp}
             >
-                {slides.map((slide, index) => (
-                    <section key={index} className="w-full flex-shrink-0 bg-gradient-to-br from-slate-50 to-blue-50 py-20 lg:py-32">
-                        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-                            <div className="grid lg:grid-cols-2 gap-12 items-center">
-                                {/* Left Content */}
-                                <div className="text-center lg:text-left">
-                                    <h1 className="text-4xl sm:text-5xl lg:text-6xl font-bold text-gray-900 leading-tight">
-                                        {slide.title1} <br></br>{' '}
-                                        <span className="text-gradient">{slide.title2}</span>{' '}
-                                        <br></br>
-                                        {slide.title3}
-                                    </h1>
+              Start 14-Day Free Trial — $1
+            </Button>
+            <Button
+              size="lg"
+              variant="outline"
+              className="h-12 rounded-full border-wt-border bg-white px-7 text-[15px] font-medium text-wt-ink shadow-none hover:bg-wt-surface"
+              asChild
+            >
+              <a href="#features">
+                <Play className="h-4 w-4 fill-current" />
+                Watch 1-Min Tour
+              </a>
+            </Button>
+          </div>
 
-                                    <p className="mt-6 text-xl text-gray-600 leading-relaxed">
-                                        {slide.description}
-                                    </p>
-
-                                    {slide.url && (
-                                        <div className="mt-8 flex flex-col sm:flex-row gap-4 justify-center lg:justify-start">
-                                            <Button asChild size="lg" className="bg-gradient-purple-pink text-white px-8 py-3 text-lg font-semibold hover:opacity-90">
-                                                <a href={slide.url}>
-                                                    {slide.button}
-                                                </a>
-                                            </Button>
-                                            {/* <div className="text-sm text-gray-500 self-center">
-                                                14 day trial for $1 • Cancel any time
-                                            </div> */}
-                                        </div>
-                                    )}
-                                    
-                                </div>
-
-                                {/* Right Content - Hero Image */}
-                                <div className="relative">
-                                    <div className="relative z-10">
-                                        <img
-                                            src={slide.image}
-                                            alt={`WallTik ${slide.title2} dashboard - ${slide.title1} ${slide.title3} interface showing e-commerce automation tools`}
-                                            className="w-full h-auto"
-                                            loading="eager"
-                                        />
-                                    </div>
-
-                                    {/* Floating elements */}
-                                    <div className="absolute top-4 right-4 z-20">
-                                        <img
-                                            src="/tiktok.svg"
-                                            alt="TikTok Shop integration icon"
-                                            className="w-12 h-12"
-                                        />
-                                    </div>
-
-                                    <div className="absolute bottom-4 left-4 z-20">
-                                        <img
-                                            src="/analytics.svg"
-                                            alt="E-commerce analytics dashboard icon"
-                                            className="w-16 h-16"
-                                        />
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-                    </section>
-                ))}
-            </div>
-
-            {/* Slide Indicators */}
-            <div className="absolute bottom-8 left-1/2 transform -translate-x-1/2 flex space-x-2 z-30">
-                {slides.map((_, index) => (
-                    <button
-                        key={index}
-                        onClick={() => setCurrentSlideIndex(index)}
-                        className={`w-3 h-3 rounded-full transition-all ${
-                            index === currentSlideIndex 
-                                ? 'bg-white w-8' 
-                                : 'bg-white/50 hover:bg-white/75'
-                        }`}
-                    />
-                ))}
-            </div>
+          <p className="mt-4 text-[13px] text-wt-muted-2">
+            No credit card required · Trusted by 12,000+ US sellers
+          </p>
         </div>
-    );
+
+        <div className="relative mt-14 sm:mt-16 lg:mt-20">
+          <DashboardPreview />
+        </div>
+      </div>
+    </section>
+  );
+}
+
+function SlideHero({ slides }: { slides: HeroSlide[] }) {
+  const [currentSlideIndex, setCurrentSlideIndex] = useState(0);
+
+  useEffect(() => {
+    if (slides.length <= 1) return;
+
+    const interval = setInterval(() => {
+      setCurrentSlideIndex((prevIndex) => (prevIndex + 1) % slides.length);
+    }, 5000);
+
+    return () => clearInterval(interval);
+  }, [slides]);
+
+  return (
+    <div className="relative overflow-hidden bg-white">
+      <div
+        className="flex transition-transform duration-1000 ease-in-out"
+        style={{ transform: `translateX(-${currentSlideIndex * 100}%)` }}
+      >
+        {slides.map((slide, index) => (
+          <section key={`${slide.title1}-${index}`} className="w-full flex-shrink-0 py-16 sm:py-20 lg:py-24">
+            <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+              <div className="grid items-center gap-12 lg:grid-cols-2">
+                <div className="text-center lg:text-left">
+                  <h1 className="text-4xl font-semibold tracking-[-0.03em] text-wt-ink sm:text-5xl lg:text-6xl">
+                    {slide.title1}{' '}
+                    <span className="text-wt-muted">{slide.title2}</span>
+                    {slide.title3 ? (
+                      <>
+                        <br />
+                        {slide.title3}
+                      </>
+                    ) : null}
+                  </h1>
+
+                  <p className="mt-6 text-lg leading-relaxed text-wt-muted">{slide.description}</p>
+
+                  {slide.url ? (
+                    <div className="mt-8 flex flex-col gap-4 sm:flex-row sm:justify-center lg:justify-start">
+                      <Button
+                        asChild
+                        size="lg"
+                        className="h-12 rounded-full bg-black px-8 text-[15px] font-medium text-white hover:bg-black/90"
+                      >
+                        <a href={slide.url}>{slide.button}</a>
+                      </Button>
+                    </div>
+                  ) : null}
+                </div>
+
+                <div className="relative">
+                  <div className="overflow-hidden rounded-3xl border border-black/[0.06] bg-wt-surface shadow-wt">
+                    <img
+                      src={slide.image}
+                      alt={`${slide.title1} ${slide.title2} ${slide.title3}`.trim()}
+                      className="h-auto w-full"
+                      loading={index === 0 ? 'eager' : 'lazy'}
+                    />
+                  </div>
+                </div>
+              </div>
+            </div>
+          </section>
+        ))}
+      </div>
+
+      {slides.length > 1 ? (
+        <div className="absolute bottom-6 left-1/2 z-30 flex -translate-x-1/2 space-x-2">
+          {slides.map((slide, index) => (
+            <button
+              key={`${slide.title1}-dot-${index}`}
+              type="button"
+              aria-label={`Go to slide ${index + 1}`}
+              onClick={() => setCurrentSlideIndex(index)}
+              className={`h-2.5 rounded-full transition-all ${
+                index === currentSlideIndex ? 'w-8 bg-wt-ink' : 'w-2.5 bg-wt-border hover:bg-wt-muted-2'
+              }`}
+            />
+          ))}
+        </div>
+      ) : null}
+    </div>
+  );
 }

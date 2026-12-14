@@ -1,21 +1,40 @@
-export default function TrustSection() {
-    return (
-        <section className="py-16 bg-white">
-            <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-                <div className="text-center">
-                    <h3 className="text-lg font-semibold text-gray-900 mb-8">
-                        Seemless Integration with Top Platforms
-                    </h3>
+const brands = [
+  { name: 'TikTok Shop', src: '/TikTok-Shop.svg' },
+  { name: 'amazon', src: '/amazon.svg' },
+  { name: 'ebay', src: '/ebay.svg' },
+  { name: 'stripe', label: 'stripe' },
+  { name: 'CLOUDFLARE', label: 'CLOUDFLARE' },
+  { name: 'USPS', label: 'USPS' },
+];
 
-                    <div className="flex justify-center mb-12">
-                        <img
-                            src="https://res.cloudinary.com/dqg6ernew/image/upload/v1748774128/3rdparty_l8fg9a.png"
-                            alt="Trusted by entrepreneurs"
-                            className="w-full h-auto"
-                        />
-                    </div>
-                </div>
-            </div>
-        </section>
-    );
+export default function TrustSection() {
+  return (
+    <section className="border-y border-black/[0.04] bg-white py-12 sm:py-14">
+      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        <p className="mb-8 text-center text-[13px] font-medium text-wt-muted-2 sm:text-[14px]">
+          Trusted by top cross-border sellers and integrated with
+        </p>
+
+        <div className="flex flex-wrap items-center justify-center gap-x-10 gap-y-6 sm:gap-x-14">
+          {brands.map((brand) =>
+            brand.src ? (
+              <img
+                key={brand.name}
+                src={brand.src}
+                alt={brand.name}
+                className="h-7 w-auto opacity-50 grayscale transition-opacity hover:opacity-80 sm:h-8"
+              />
+            ) : (
+              <span
+                key={brand.name}
+                className="text-[13px] font-semibold tracking-[0.08em] text-wt-muted-2 opacity-70 sm:text-[14px]"
+              >
+                {brand.label}
+              </span>
+            )
+          )}
+        </div>
+      </div>
+    </section>
+  );
 }

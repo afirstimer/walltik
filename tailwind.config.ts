@@ -50,11 +50,40 @@ export default {
           "4": "hsl(var(--chart-4))",
           "5": "hsl(var(--chart-5))",
         },
+        wt: {
+          bg: "#FFFFFF",
+          surface: "#F5F5F7",
+          ink: "#1D1D1F",
+          muted: "#6E6E73",
+          "muted-2": "#86868B",
+          border: "#D2D2D7",
+          "border-soft": "#E5E5EA",
+          indigo: "#5E5CE6",
+          emerald: "#16A34A",
+        },
       },
       borderRadius: {
         lg: "var(--radius)",
         md: "calc(var(--radius) - 2px)",
         sm: "calc(var(--radius) - 4px)",
+      },
+      boxShadow: {
+        wt: "0 24px 48px -12px rgba(0,0,0,0.08)",
+        "wt-sm": "0 8px 24px -8px rgba(0,0,0,0.08), 0 1px 2px rgba(0,0,0,0.04)",
+        "wt-lift": "0 12px 32px -8px rgba(0,0,0,0.14)",
+      },
+      fontFamily: {
+        sans: [
+          "var(--font-inter)",
+          "-apple-system",
+          "BlinkMacSystemFont",
+          "SF Pro Display",
+          "Segoe UI",
+          "Roboto",
+          "Helvetica Neue",
+          "Arial",
+          "sans-serif",
+        ],
       },
       container: {
         center: true,
@@ -75,25 +104,27 @@ export default {
       },
       keyframes: {
         "accordion-down": {
-          from: {
-            height: "0",
-          },
-          to: {
-            height: "var(--radix-accordion-content-height)",
-          },
+          from: { height: "0" },
+          to: { height: "var(--radix-accordion-content-height)" },
         },
         "accordion-up": {
-          from: {
-            height: "var(--radix-accordion-content-height)",
-          },
-          to: {
-            height: "0",
-          },
+          from: { height: "var(--radix-accordion-content-height)" },
+          to: { height: "0" },
+        },
+        "fade-up": {
+          from: { opacity: "0", transform: "translateY(12px)" },
+          to: { opacity: "1", transform: "translateY(0)" },
+        },
+        float: {
+          "0%, 100%": { transform: "translateY(0)" },
+          "50%": { transform: "translateY(-6px)" },
         },
       },
       animation: {
         "accordion-down": "accordion-down 0.2s ease-out",
         "accordion-up": "accordion-up 0.2s ease-out",
+        "fade-up": "fade-up 0.6s ease-out both",
+        float: "float 4s ease-in-out infinite",
       },
     },
   },
