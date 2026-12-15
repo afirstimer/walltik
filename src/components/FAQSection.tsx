@@ -8,13 +8,13 @@ import {
 } from '@/components/ui/accordion';
 import { Button } from '@/components/ui/button';
 
-const APP_URL = process.env.NEXT_PUBLIC_APP_URL || 'https://app.walltik.com';
+const APP_URL = process.env.NEXT_PUBLIC_APP_URL || 'https://dashboard.walltik.com';
 
 const faqs = [
   {
     question: 'How does 1-click product import work?',
     answer:
-      'Select any Amazon or eBay listing and WallTik maps title, media, variants, and pricing into your TikTok Shop draft in app.walltik.com—ready to review and publish.',
+      'Select any Amazon or eBay listing and WallTik maps title, media, variants, and pricing into your TikTok Shop draft in dashboard.walltik.com—ready to review and publish.',
   },
   {
     question: 'What is included in automated fulfillment & tracking?',

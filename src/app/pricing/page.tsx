@@ -19,7 +19,7 @@ export default function PricingPage() {
             </h1>
             <p className="mx-auto mt-5 max-w-2xl text-base leading-relaxed text-wt-muted sm:text-lg">
               From sourcing on Amazon &amp; eBay to automated fulfillment and tracking—choose the capacity that fits how you operate in{' '}
-              <span className="font-medium text-wt-ink">app.walltik.com</span>.
+              <span className="font-medium text-wt-ink">dashboard.walltik.com</span>.
             </p>
           </div>
         </section>

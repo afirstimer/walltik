@@ -24,7 +24,7 @@ export default function DashboardPreview() {
           </div>
           <div className="mx-auto flex h-7 w-full max-w-md items-center justify-center rounded-full border border-black/[0.06] bg-white px-3">
             <span className="truncate text-[12px] font-medium text-wt-muted tabular-nums">
-              app.walltik.com
+              dashboard.walltik.com
             </span>
           </div>
         </div>

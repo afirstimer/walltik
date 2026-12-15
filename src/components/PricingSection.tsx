@@ -4,7 +4,7 @@ import { useState } from 'react';
 import { Button } from '@/components/ui/button';
 import { Check } from 'lucide-react';
 
-const APP_URL = process.env.NEXT_PUBLIC_APP_URL || 'https://app.walltik.com';
+const APP_URL = process.env.NEXT_PUBLIC_APP_URL || 'https://dashboard.walltik.com';
 
 const plans = [
   {
@@ -72,7 +72,7 @@ export default function PricingSection() {
           </h2>
           <p className="mt-4 text-base text-wt-muted sm:text-lg">
             Source from Amazon &amp; eBay, protect margins, and automate fulfillment from{' '}
-            <span className="font-medium text-wt-ink">app.walltik.com</span>. Start with a 14-day trial for $1.
+            <span className="font-medium text-wt-ink">dashboard.walltik.com</span>. Start with a 14-day trial for $1.
           </p>
 
           <div className="mt-8 inline-flex rounded-full border border-black/[0.06] bg-wt-surface p-1" role="group" aria-label="Billing period">

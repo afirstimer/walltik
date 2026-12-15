@@ -5,7 +5,7 @@ import { Play } from 'lucide-react';
 import { useEffect, useState } from 'react';
 import DashboardPreview from '@/components/DashboardPreview';
 
-const APP_URL = process.env.NEXT_PUBLIC_APP_URL || 'https://app.walltik.com';
+const APP_URL = process.env.NEXT_PUBLIC_APP_URL || 'https://dashboard.walltik.com';
 
 type HeroSlide = {
   title1: string;
@@ -51,7 +51,7 @@ function HomeHero() {
 
           <p className="mx-auto mt-6 max-w-2xl text-base leading-relaxed text-wt-muted sm:text-lg">
             Seamlessly import products from Amazon &amp; eBay into{' '}
-            <span className="font-medium text-wt-ink">app.walltik.com</span>, guard price &amp; stock in real time,
+            <span className="font-medium text-wt-ink">dashboard.walltik.com</span>, guard price &amp; stock in real time,
             and auto-fulfill cross-border orders with tracking updates at scale.
           </p>
 

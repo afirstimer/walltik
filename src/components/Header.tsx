@@ -6,7 +6,7 @@ import { Button } from '@/components/ui/button';
 import { ChevronDown, Menu, X, Puzzle, ShoppingCart, RefreshCw } from 'lucide-react';
 import WallTikLogo from '@/components/WallTikLogo';
 
-const APP_URL = process.env.NEXT_PUBLIC_APP_URL || 'https://app.walltik.com';
+const APP_URL = process.env.NEXT_PUBLIC_APP_URL || 'https://dashboard.walltik.com';
 
 export default function Header() {
   const [isMenuOpen, setIsMenuOpen] = useState(false);

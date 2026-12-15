@@ -1,7 +1,7 @@
 import { Button } from '@/components/ui/button';
 import { BarChart3, Lock, Sparkles, Zap } from 'lucide-react';
 
-const APP_URL = process.env.NEXT_PUBLIC_APP_URL || 'https://app.walltik.com';
+const APP_URL = process.env.NEXT_PUBLIC_APP_URL || 'https://dashboard.walltik.com';
 
 type Feature = {
   title: string;
@@ -49,7 +49,7 @@ function FeatureBento() {
             </h3>
             <p className="mt-3 max-w-md text-[15px] leading-relaxed text-wt-muted">
               1-click multi-source import from Amazon &amp; eBay into your TikTok Shop catalog on
-              app.walltik.com—titles, media, variants, and pricing mapped cleanly.
+              dashboard.walltik.com—titles, media, variants, and pricing mapped cleanly.
             </p>
             <div className="mt-8 rounded-2xl border border-black/[0.06] bg-wt-surface p-4">
               <div className="flex items-center justify-between text-[12px]">
