@@ -122,4 +122,71 @@
     letter-spacing: -0.03em;
     line-height: 1.08;
   }
+
+  /* Apple-style feature swimlane */
+  .feature-swimlane {
+    display: flex;
+    gap: 1.25rem;
+    overflow-x: auto;
+    /* Vertical padding absorbs scale + lift + soft shadow so overflow-y clip does not cut them */
+    overflow-y: hidden;
+    scroll-snap-type: x mandatory;
+    scroll-padding-inline: max(1rem, calc((100vw - 80rem) / 2 + 2rem));
+    padding-block: 2.75rem;
+    padding-inline: max(1rem, calc((100vw - 80rem) / 2 + 2rem));
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+  }
+
+  .feature-swimlane::-webkit-scrollbar {
+    display: none;
+  }
+
+  .feature-swimlane-card {
+    position: relative;
+    flex: 0 0 min(20.5rem, calc(100vw - 3.5rem));
+    scroll-snap-align: start;
+    transform: translate3d(0, 0, 0) scale(1);
+    /* Transform-only hover: neighbors keep layout space and never shift */
+    transition:
+      transform 0.45s cubic-bezier(0.25, 0.1, 0.25, 1),
+      box-shadow 0.45s cubic-bezier(0.25, 0.1, 0.25, 1);
+    will-change: transform, box-shadow;
+  }
+
+  .feature-swimlane-card:hover {
+    z-index: 2;
+    transform: translate3d(0, -4px, 0) scale(1.03);
+    box-shadow:
+      0 28px 56px -16px rgba(0, 0, 0, 0.16),
+      0 8px 20px -8px rgba(0, 0, 0, 0.08);
+  }
+
+  @media (min-width: 640px) {
+    .feature-swimlane {
+      gap: 1.5rem;
+      scroll-padding-inline: max(1.5rem, calc((100vw - 80rem) / 2 + 2rem));
+      padding-inline: max(1.5rem, calc((100vw - 80rem) / 2 + 2rem));
+    }
+
+    .feature-swimlane-card {
+      flex-basis: 22rem;
+    }
+  }
+
+  @media (min-width: 1024px) {
+    .feature-swimlane-card {
+      flex-basis: 24rem;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .feature-swimlane-card {
+      transition: none;
+    }
+
+    .feature-swimlane-card:hover {
+      transform: none;
+    }
+  }
 }
