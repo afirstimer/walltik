@@ -6,7 +6,6 @@ import SessionWrapper from "@/components/SessionWrapper";
 import { Toaster } from "react-hot-toast"
 import Script from "next/script"
 import { CookieConsentProvider } from "@/contexts/CookieConsentContext";
-import CookieConsent from "@/components/CookieConsent";
 
 const inter = Inter({
   subsets: ["latin"],
@@ -82,7 +81,6 @@ export default function RootLayout({
         <CookieConsentProvider>
           <SessionWrapper>
             <ClientBody>{children}</ClientBody>
-            <CookieConsent />
           </SessionWrapper>
         </CookieConsentProvider>
         <Toaster position="top-right" />
