@@ -1,3 +1,4 @@
+import FeatureSwimlane from '@/components/FeatureSwimlane';
 import { Button } from '@/components/ui/button';
 import { BarChart3, Lock, Sparkles, Zap } from 'lucide-react';
 import type { ReactNode } from 'react';
@@ -124,7 +125,7 @@ function FeatureBento() {
         </p>
       </div>
 
-      <div className="feature-swimlane" role="list" aria-label="Product capabilities">
+      <FeatureSwimlane>
         {BENTO_CARDS.map((card) => (
           <article
             key={card.title}
@@ -139,7 +140,7 @@ function FeatureBento() {
             {card.footer ? <div className="mt-auto pt-8">{card.footer}</div> : null}
           </article>
         ))}
-      </div>
+      </FeatureSwimlane>
 
       <div className="mt-6 flex justify-center px-4 sm:mt-8">
         <Button

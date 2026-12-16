@@ -126,16 +126,31 @@
   /* Apple-style feature swimlane */
   .feature-swimlane {
     display: flex;
+    width: 100%;
+    max-width: 100%;
     gap: 1.25rem;
     overflow-x: auto;
     /* Vertical padding absorbs scale + lift + soft shadow so overflow-y clip does not cut them */
     overflow-y: hidden;
+    overscroll-behavior-x: contain;
     scroll-snap-type: x mandatory;
     scroll-padding-inline: max(1rem, calc((100vw - 80rem) / 2 + 2rem));
     padding-block: 2.75rem;
     padding-inline: max(1rem, calc((100vw - 80rem) / 2 + 2rem));
     -webkit-overflow-scrolling: touch;
+    touch-action: pan-x;
+    cursor: grab;
     scrollbar-width: none;
+  }
+
+  .feature-swimlane.is-dragging {
+    cursor: grabbing;
+    scroll-snap-type: none;
+    user-select: none;
+  }
+
+  .feature-swimlane.is-dragging .feature-swimlane-card {
+    pointer-events: none;
   }
 
   .feature-swimlane::-webkit-scrollbar {
