@@ -14,15 +14,15 @@ const chartPoints = 'M0,72 C40,68 60,40 100,46 C140,52 160,18 200,28 C240,38 260
 export default function DashboardPreview() {
   return (
     <div className="relative mx-auto w-full max-w-5xl">
-      <div className="overflow-hidden rounded-2xl border border-black/[0.06] bg-white shadow-wt sm:rounded-3xl">
+      <div className="overflow-hidden rounded-2xl border border-wt-hairline bg-wt-bg shadow-wt sm:rounded-3xl">
         {/* Browser chrome */}
-        <div className="flex items-center gap-3 border-b border-black/[0.06] bg-wt-surface/80 px-4 py-3">
+        <div className="flex items-center gap-3 border-b border-wt-hairline bg-wt-surface/80 px-4 py-3">
           <div className="flex gap-1.5">
             <span className="h-2.5 w-2.5 rounded-full bg-[#FF5F57]" />
             <span className="h-2.5 w-2.5 rounded-full bg-[#FEBC2E]" />
             <span className="h-2.5 w-2.5 rounded-full bg-[#28C840]" />
           </div>
-          <div className="mx-auto flex h-7 w-full max-w-md items-center justify-center rounded-full border border-black/[0.06] bg-white px-3">
+          <div className="mx-auto flex h-7 w-full max-w-md items-center justify-center rounded-full border border-wt-hairline bg-wt-bg px-3">
             <span className="truncate text-[12px] font-medium text-wt-muted tabular-nums">
               dashboard.walltik.com
             </span>
@@ -31,7 +31,7 @@ export default function DashboardPreview() {
 
         <div className="grid min-h-[360px] lg:grid-cols-[200px_1fr]">
           {/* Sidebar */}
-          <aside className="hidden border-r border-black/[0.06] bg-wt-surface/50 p-4 lg:block">
+          <aside className="hidden border-r border-wt-hairline bg-wt-surface/50 p-4 lg:block">
             <div className="mb-6 px-2">
               <WallTikLogo size="sm" />
             </div>
@@ -47,7 +47,7 @@ export default function DashboardPreview() {
                   key={label}
                   className={`flex items-center gap-2.5 rounded-xl px-3 py-2 ${
                     active
-                      ? 'bg-white font-medium text-wt-ink shadow-wt-sm'
+                      ? 'bg-wt-bg font-medium text-wt-ink shadow-wt-sm'
                       : 'text-wt-muted'
                   }`}
                 >
@@ -66,8 +66,8 @@ export default function DashboardPreview() {
                   <h3 className="text-[15px] font-semibold tracking-[-0.02em] text-wt-ink">
                     TikTok Shop US Storefront
                   </h3>
-                  <span className="inline-flex items-center gap-1.5 rounded-full bg-emerald-50 px-2 py-0.5 text-[11px] font-medium text-wt-emerald">
-                    <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-wt-emerald" />
+                  <span className="inline-flex items-center gap-1.5 rounded-full bg-wt-emerald-soft px-2 py-0.5 text-[11px] font-medium text-wt-emerald">
+                    <span className="h-1.5 w-1.5 rounded-full bg-wt-emerald motion-safe:animate-pulse" />
                     Live
                   </span>
                 </div>
@@ -86,24 +86,24 @@ export default function DashboardPreview() {
             </div>
 
             <div className="grid gap-4 lg:grid-cols-[1.2fr_1fr]">
-              <div className="rounded-2xl border border-black/[0.06] bg-wt-surface/60 p-4">
+              <div className="rounded-2xl border border-wt-hairline bg-wt-surface/60 p-4">
                 <div className="mb-3 flex items-center justify-between">
                   <p className="text-[12px] font-medium text-wt-muted">Sales trend</p>
                   <p className="text-[11px] text-wt-muted-2 tabular-nums">Last 30 days</p>
                 </div>
-                <svg viewBox="0 0 360 90" className="h-24 w-full" aria-hidden="true">
+                <svg viewBox="0 0 360 90" className="h-24 w-full text-wt-indigo" aria-hidden="true">
                   <defs>
                     <linearGradient id="chartFill" x1="0" y1="0" x2="0" y2="1">
-                      <stop offset="0%" stopColor="#5E5CE6" stopOpacity="0.18" />
-                      <stop offset="100%" stopColor="#5E5CE6" stopOpacity="0" />
+                      <stop offset="0%" stopColor="currentColor" stopOpacity="0.18" />
+                      <stop offset="100%" stopColor="currentColor" stopOpacity="0" />
                     </linearGradient>
                   </defs>
                   <path d={`${chartPoints} L360,90 L0,90 Z`} fill="url(#chartFill)" />
-                  <path d={chartPoints} fill="none" stroke="#5E5CE6" strokeWidth="2.5" strokeLinecap="round" />
+                  <path d={chartPoints} fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" />
                 </svg>
               </div>
 
-              <div className="rounded-2xl border border-black/[0.06] bg-white p-4">
+              <div className="rounded-2xl border border-wt-hairline bg-wt-bg p-4">
                 <p className="mb-3 text-[12px] font-medium text-wt-muted">Real-Time Sync</p>
                 <ul className="space-y-2.5">
                   {syncRows.map((row) => (
@@ -125,16 +125,19 @@ export default function DashboardPreview() {
       </div>
 
       {/* Floating status chips */}
-      <div className="pointer-events-none absolute -right-2 top-24 hidden animate-float sm:block md:-right-4 lg:-right-6">
-        <div className="inline-flex items-center gap-2 rounded-full border border-black/[0.06] bg-white px-3 py-1.5 shadow-wt-sm">
-          <span className="flex h-5 w-5 items-center justify-center rounded-full bg-emerald-50 text-wt-emerald">
+      <div className="pointer-events-none absolute -right-2 top-24 hidden motion-safe:animate-float sm:block md:-right-4 lg:-right-6">
+        <div className="inline-flex items-center gap-2 rounded-full border border-wt-hairline bg-wt-bg px-3 py-1.5 shadow-wt-sm">
+          <span className="flex h-5 w-5 items-center justify-center rounded-full bg-wt-emerald-soft text-wt-emerald">
             <Check className="h-3 w-3" strokeWidth={3} />
           </span>
           <span className="text-[12px] font-medium text-wt-ink tabular-nums">Synced in 3.2s</span>
         </div>
       </div>
-      <div className="pointer-events-none absolute -left-2 bottom-16 hidden animate-float sm:block md:-left-4 lg:-left-8" style={{ animationDelay: '1.2s' }}>
-        <div className="inline-flex items-center gap-2 rounded-full border border-black/[0.06] bg-white px-3 py-1.5 shadow-wt-sm">
+      <div
+        className="pointer-events-none absolute -left-2 bottom-16 hidden motion-safe:animate-float sm:block md:-left-4 lg:-left-8"
+        style={{ animationDelay: '1.2s' }}
+      >
+        <div className="inline-flex items-center gap-2 rounded-full border border-wt-hairline bg-wt-bg px-3 py-1.5 shadow-wt-sm">
           <span className="h-2 w-2 rounded-full bg-wt-indigo" />
           <span className="text-[12px] font-medium text-wt-ink">Tracking Uploaded</span>
         </div>
@@ -153,7 +156,7 @@ function MetricCard({
   delta: string;
 }) {
   return (
-    <div className="rounded-2xl border border-black/[0.06] bg-white p-3.5 shadow-wt-sm">
+    <div className="rounded-2xl border border-wt-hairline bg-wt-bg p-3.5 shadow-wt-sm">
       <p className="text-[11px] font-medium text-wt-muted-2">{label}</p>
       <div className="mt-1 flex items-baseline justify-between gap-2">
         <p className="text-[18px] font-semibold tracking-[-0.03em] text-wt-ink tabular-nums sm:text-[20px]">

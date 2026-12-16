@@ -47,19 +47,8 @@ export default function FeatureSwimlane({
     const resizeObserver = new ResizeObserver(updateScrollState);
     resizeObserver.observe(el);
 
-    const onWheel = (event: WheelEvent) => {
-      if (Math.abs(event.deltaY) <= Math.abs(event.deltaX)) return;
-      if (el.scrollWidth <= el.clientWidth) return;
-
-      event.preventDefault();
-      el.scrollBy({ left: event.deltaY, behavior: 'auto' });
-    };
-
-    el.addEventListener('wheel', onWheel, { passive: false });
-
     return () => {
       el.removeEventListener('scroll', updateScrollState);
-      el.removeEventListener('wheel', onWheel);
       resizeObserver.disconnect();
     };
   }, [updateScrollState]);
@@ -130,7 +119,7 @@ export default function FeatureSwimlane({
           aria-label="Scroll features left"
           disabled={!canScrollLeft}
           onClick={() => scrollByCard(-1)}
-          className="pointer-events-auto inline-flex h-11 w-11 items-center justify-center rounded-full border border-black/[0.08] bg-white/90 text-wt-ink shadow-wt-sm backdrop-blur transition enabled:hover:scale-105 enabled:hover:shadow-wt disabled:cursor-default disabled:opacity-0"
+          className="pointer-events-auto inline-flex h-11 w-11 items-center justify-center rounded-full border border-wt-hairline bg-wt-bg/90 text-wt-ink shadow-wt-sm backdrop-blur transition enabled:hover:scale-105 enabled:hover:shadow-wt disabled:cursor-default disabled:opacity-0"
         >
           <ChevronLeft className="h-5 w-5" />
         </button>
@@ -139,7 +128,7 @@ export default function FeatureSwimlane({
           aria-label="Scroll features right"
           disabled={!canScrollRight}
           onClick={() => scrollByCard(1)}
-          className="pointer-events-auto inline-flex h-11 w-11 items-center justify-center rounded-full border border-black/[0.08] bg-white/90 text-wt-ink shadow-wt-sm backdrop-blur transition enabled:hover:scale-105 enabled:hover:shadow-wt disabled:cursor-default disabled:opacity-0"
+          className="pointer-events-auto inline-flex h-11 w-11 items-center justify-center rounded-full border border-wt-hairline bg-wt-bg/90 text-wt-ink shadow-wt-sm backdrop-blur transition enabled:hover:scale-105 enabled:hover:shadow-wt disabled:cursor-default disabled:opacity-0"
         >
           <ChevronRight className="h-5 w-5" />
         </button>

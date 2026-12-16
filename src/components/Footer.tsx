@@ -17,7 +17,6 @@ export default function Footer() {
     ],
     resources: [
       { name: 'Resources', href: '/resources' },
-      { name: 'Help Center', href: '/contact-us' },
       { name: 'Contact Us', href: '/contact-us' },
     ],
     company: [
@@ -30,7 +29,7 @@ export default function Footer() {
   };
 
   return (
-    <footer className="border-t border-black/[0.06] bg-white text-wt-ink">
+    <footer className="border-t border-wt-hairline bg-wt-bg text-wt-ink">
       <div className="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8">
         <div className="grid gap-10 md:grid-cols-2 lg:grid-cols-5">
           <div className="lg:col-span-1">
@@ -82,7 +81,7 @@ export default function Footer() {
           ))}
         </div>
 
-        <div className="mt-12 flex flex-col items-start justify-between gap-4 border-t border-black/[0.06] pt-8 sm:flex-row sm:items-center">
+        <div className="mt-12 flex flex-col items-start justify-between gap-4 border-t border-wt-hairline pt-8 sm:flex-row sm:items-center">
           <p className="text-[13px] text-wt-muted-2">
             © 2026 Walltik. All rights reserved.
           </p>

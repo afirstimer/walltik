@@ -64,25 +64,25 @@ export default function PricingSection() {
   };
 
   return (
-    <section id="pricing" className="bg-white py-20 sm:py-24">
+    <section id="pricing" className="bg-wt-bg py-20 sm:py-24">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="mx-auto mb-12 max-w-2xl text-center">
           <h2 className="text-3xl font-semibold tracking-[-0.03em] text-wt-ink sm:text-4xl">
             Pricing built for TikTok Shop US scale
           </h2>
           <p className="mt-4 text-base text-wt-muted sm:text-lg">
-            Source from Amazon &amp; eBay, protect margins, and automate fulfillment from{' '}
-            <span className="font-medium text-wt-ink">dashboard.walltik.com</span>. Start with a 14-day trial for $1.
+            Source from Amazon &amp; eBay, protect margins, and automate fulfillment in one workspace.
+            Start with a 14-day trial for $1.
           </p>
 
-          <div className="mt-8 inline-flex rounded-full border border-black/[0.06] bg-wt-surface p-1" role="group" aria-label="Billing period">
+          <div className="mt-8 inline-flex rounded-full border border-wt-hairline bg-wt-surface p-1" role="group" aria-label="Billing period">
             <button
               type="button"
               onClick={() => setIsAnnual(true)}
               aria-pressed={isAnnual}
               className={`rounded-full px-5 py-2 text-[13px] font-medium transition-all ${
                 isAnnual
-                  ? 'bg-white text-wt-ink shadow-wt-sm'
+                  ? 'bg-wt-bg text-wt-ink shadow-wt-sm'
                   : 'text-wt-muted hover:text-wt-ink'
               }`}
             >
@@ -95,7 +95,7 @@ export default function PricingSection() {
               aria-pressed={!isAnnual}
               className={`rounded-full px-5 py-2 text-[13px] font-medium transition-all ${
                 !isAnnual
-                  ? 'bg-white text-wt-ink shadow-wt-sm'
+                  ? 'bg-wt-bg text-wt-ink shadow-wt-sm'
                   : 'text-wt-muted hover:text-wt-ink'
               }`}
             >
@@ -113,12 +113,12 @@ export default function PricingSection() {
                 key={plan.name}
                 className={`relative flex flex-col rounded-3xl border p-6 sm:p-8 ${
                   plan.popular
-                    ? 'border-wt-indigo bg-white shadow-wt ring-1 ring-wt-indigo/20'
-                    : 'border-black/[0.06] bg-wt-surface shadow-wt-sm'
+                    ? 'border-wt-indigo bg-wt-bg shadow-wt ring-1 ring-[color-mix(in_srgb,var(--wt-indigo)_25%,transparent)]'
+                    : 'border-wt-hairline bg-wt-surface shadow-wt-sm'
                 }`}
               >
                 {plan.popular && (
-                  <span className="absolute -top-3 left-1/2 -translate-x-1/2 rounded-full bg-wt-indigo px-3 py-1 text-[11px] font-semibold text-white">
+                  <span className="absolute -top-3 left-1/2 -translate-x-1/2 rounded-full bg-wt-indigo px-3 py-1 text-[11px] font-semibold text-wt-bg">
                     Most Popular
                   </span>
                 )}
@@ -149,8 +149,8 @@ export default function PricingSection() {
                 <Button
                   className={`mb-6 h-11 w-full rounded-full text-[14px] font-medium transition-all ${
                     plan.popular
-                      ? 'bg-black text-white shadow-wt-sm hover:-translate-y-0.5 hover:bg-black hover:shadow-wt-lift'
-                      : 'border border-wt-border bg-white text-wt-ink hover:bg-white hover:shadow-wt-sm'
+                      ? 'bg-wt-ink text-wt-bg shadow-wt-sm hover:-translate-y-0.5 hover:opacity-90 hover:shadow-wt-lift'
+                      : 'border border-wt-border bg-wt-bg text-wt-ink hover:shadow-wt-sm'
                   }`}
                   variant={plan.popular ? 'default' : 'outline'}
                   onClick={goToApp}
@@ -180,7 +180,7 @@ export default function PricingSection() {
           </div>
           <Button
             variant="outline"
-            className="h-11 shrink-0 rounded-full border-wt-border bg-white px-6 text-[14px] font-medium text-wt-ink hover:bg-white hover:shadow-wt-sm"
+            className="h-11 shrink-0 rounded-full border-wt-border bg-wt-bg px-6 text-[14px] font-medium text-wt-ink hover:shadow-wt-sm"
             asChild
           >
             <a href="/contact-us">Choose package</a>

@@ -6,10 +6,10 @@ import TrustSection from '@/components/TrustSection';
 
 export default function PricingPage() {
   return (
-    <div className="min-h-screen bg-white">
+    <div className="min-h-screen bg-wt-bg">
       <Header />
       <main>
-        <section className="border-b border-black/[0.04] bg-white pb-4 pt-16 sm:pt-20">
+        <section className="border-b border-wt-hairline bg-wt-bg pb-4 pt-16 sm:pt-20">
           <div className="mx-auto max-w-3xl px-4 text-center sm:px-6 lg:px-8">
             <p className="mb-4 text-[12px] font-medium tracking-[0.06em] text-wt-muted-2">
               WALLTIK PRICING
@@ -18,8 +18,8 @@ export default function PricingPage() {
               Pick a plan that matches your TikTok Shop US workflow
             </h1>
             <p className="mx-auto mt-5 max-w-2xl text-base leading-relaxed text-wt-muted sm:text-lg">
-              From sourcing on Amazon &amp; eBay to automated fulfillment and tracking—choose the capacity that fits how you operate in{' '}
-              <span className="font-medium text-wt-ink">dashboard.walltik.com</span>.
+              From sourcing on Amazon &amp; eBay to automated fulfillment and tracking—choose the capacity
+              that fits how you operate.
             </p>
           </div>
         </section>

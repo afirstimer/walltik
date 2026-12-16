@@ -14,7 +14,7 @@ const faqs = [
   {
     question: 'How does 1-click product import work?',
     answer:
-      'Select any Amazon or eBay listing and WallTik maps title, media, variants, and pricing into your TikTok Shop draft in dashboard.walltik.com—ready to review and publish.',
+      'Select any Amazon or eBay listing and WallTik maps title, media, variants, and pricing into your TikTok Shop draft—ready to review and publish.',
   },
   {
     question: 'What is included in automated fulfillment & tracking?',
@@ -51,9 +51,9 @@ export default function FAQSection() {
           </p>
         </div>
 
-        <Accordion type="single" collapsible className="w-full rounded-3xl border border-black/[0.06] bg-white px-5 shadow-wt-sm sm:px-6">
+        <Accordion type="single" collapsible className="w-full rounded-3xl border border-wt-hairline bg-wt-bg px-5 shadow-wt-sm sm:px-6">
           {faqs.map((faq, index) => (
-            <AccordionItem key={faq.question} value={`item-${index}`} className="border-black/[0.06]">
+            <AccordionItem key={faq.question} value={`item-${index}`} className="border-wt-hairline">
               <AccordionTrigger className="py-5 text-left text-[15px] font-semibold tracking-[-0.01em] text-wt-ink hover:no-underline">
                 {faq.question}
               </AccordionTrigger>
@@ -64,18 +64,18 @@ export default function FAQSection() {
           ))}
         </Accordion>
 
-        <div className="mt-12 rounded-3xl border border-black/[0.06] bg-wt-ink px-6 py-10 text-center shadow-wt sm:px-10">
-          <h3 className="text-2xl font-semibold tracking-[-0.03em] text-white sm:text-[28px]">
+        <div className="mt-12 rounded-3xl border border-wt-hairline bg-wt-ink px-6 py-10 text-center shadow-wt sm:px-10">
+          <h3 className="text-2xl font-semibold tracking-[-0.03em] text-wt-bg sm:text-[28px]">
             Start your WallTik trial today
           </h3>
-          <p className="mx-auto mt-3 max-w-md text-[15px] text-white/70">
+          <p className="mx-auto mt-3 max-w-md text-[15px] text-wt-bg opacity-70">
             Join 12,000+ US sellers automating TikTok Shop import, inventory, and fulfillment.
           </p>
           <Button
             asChild
-            className="mt-7 h-12 rounded-full bg-white px-7 text-[15px] font-medium text-wt-ink hover:bg-white/95"
+            className="mt-7 h-12 rounded-full bg-wt-bg px-7 text-[15px] font-medium text-wt-ink hover:opacity-95"
           >
-            <a href={APP_URL}>Start 14-day trial for $1</a>
+            <a href={APP_URL}>Start 14-Day Free Trial — $1</a>
           </Button>
         </div>
       </div>

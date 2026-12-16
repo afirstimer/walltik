@@ -1,4 +1,4 @@
-"use client";
+'use client';
 
 import { useState, useEffect } from 'react';
 import { Button } from '@/components/ui/button';
@@ -28,7 +28,6 @@ export default function CookieConsent({ onConsent }: CookieConsentProps) {
   });
 
   useEffect(() => {
-    // Check if user already made consent choice
     const hasConsent = localStorage.getItem('cookie-consent');
     if (!hasConsent) {
       setIsVisible(true);
@@ -37,7 +36,7 @@ export default function CookieConsent({ onConsent }: CookieConsentProps) {
 
   const saveConsent = (choice: ConsentChoice) => {
     let newConsent: CookieConsent;
-    
+
     switch (choice) {
       case 'all':
         newConsent = {
@@ -56,7 +55,6 @@ export default function CookieConsent({ onConsent }: CookieConsentProps) {
         };
         break;
       case 'custom':
-        // Use current settings from modal
         newConsent = consent;
         break;
       default:
@@ -66,11 +64,11 @@ export default function CookieConsent({ onConsent }: CookieConsentProps) {
     setConsent(newConsent);
     localStorage.setItem('cookie-consent', JSON.stringify(newConsent));
     localStorage.setItem('cookie-consent-date', new Date().toISOString());
-    
+
     if (onConsent) {
       onConsent(newConsent);
     }
-    
+
     setIsVisible(false);
     setShowSettings(false);
   };
@@ -79,222 +77,189 @@ export default function CookieConsent({ onConsent }: CookieConsentProps) {
 
   return (
     <>
-      {/* Main Cookie Banner */}
-      <div className="fixed inset-0 bg-black/50 z-50 flex items-end">
-        <div className="bg-white border-t border-gray-200 w-full max-w-[90vw] md:max-w-2xl lg:max-w-4xl mx-auto rounded-t-lg shadow-2xl">
+      <div className="fixed inset-0 z-50 flex items-end bg-wt-ink/40">
+        <div className="mx-auto w-full max-w-[90vw] rounded-t-3xl border border-wt-hairline bg-wt-bg shadow-wt md:max-w-2xl lg:max-w-4xl">
           <div className="p-6 md:p-8">
-            {/* Header */}
-            <div className="flex items-start justify-between mb-4">
-              <div className="flex items-center space-x-2">
-                <Shield className="w-5 h-5 text-purple-600" />
-                <h3 className="text-lg font-semibold text-gray-900">
-                  We protect your privacy, you support our deal creators
+            <div className="mb-4 flex items-start justify-between gap-3">
+              <div className="flex items-center gap-2">
+                <Shield className="h-5 w-5 text-wt-indigo" />
+                <h3 className="text-lg font-semibold tracking-[-0.02em] text-wt-ink">
+                  Your privacy choices
                 </h3>
               </div>
               <Button
                 variant="ghost"
                 size="sm"
                 onClick={() => setIsVisible(false)}
-                className="text-gray-500 hover:text-gray-700"
+                aria-label="Dismiss cookie notice"
+                className="rounded-full text-wt-muted hover:bg-wt-surface hover:text-wt-ink"
               >
-                <X className="w-4 h-4" />
+                <X className="h-4 w-4" />
               </Button>
             </div>
 
-            {/* Main Content */}
             <div className="mb-6">
-              <p className="text-gray-600 mb-4 leading-relaxed">
-                This website uses cookies and similar technologies to function, personalize user experience, 
-                and analyze traffic. By consenting, you allow this website and its partners to 
-                collect and process personal data from your device, including IP address and visited pages.
+              <p className="mb-4 leading-relaxed text-wt-muted">
+                We use cookies and similar technologies to run the site, personalize your experience,
+                and measure traffic. With your consent, WallTik and its partners may process personal
+                data from your device, including IP address and pages you visit.
               </p>
 
-              <p className="text-sm text-gray-500 mb-4">
-                <strong className="text-gray-700">Puruses of data processing:</strong>
-              </p>
-
-              <ul className="text-sm text-gray-600 space-y-2 mb-6">
-                <li className="flex items-start">
-                  <span className="text-purple-600 mr-2">•</span>
-                  Storing or accessing information on a device
-                </li>
-                <li className="flex items-start">
-                  <span className="text-purple-600 mr-2">•</span>
-                  Using reduced data for content selection, creation of profiles for personalized advertising, and content personalization
-                </li>
-                <li className="flex items-start">
-                  <span className="text-purple-600 mr-2">•</span>
-                  Measuring advertising and content performance
-                </li>
-                <li className="flex items-start">
-                  <span className="text-purple-600 mr-2">•</span>
-                  Analyzing target groups
-                </li>
-                <li className="flex items-start">
-                  <span className="text-purple-600 mr-2">•</span>
-                  Developing and improving offers
-                </li>
+              <p className="mb-2 text-sm font-medium text-wt-ink">How we use data</p>
+              <ul className="mb-6 space-y-2 text-sm text-wt-muted">
+                {[
+                  'Store or access information on your device',
+                  'Select content and ads, and build personalization profiles',
+                  'Measure advertising and content performance',
+                  'Analyze audiences',
+                  'Develop and improve our product',
+                ].map((item) => (
+                  <li key={item} className="flex items-start gap-2">
+                    <span className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-wt-indigo" />
+                    {item}
+                  </li>
+                ))}
               </ul>
 
-              <p className="text-xs text-gray-500">
-                By accepting, you consent to the use of cookies in accordance with our 
-                <a href="/privacy-policy" className="text-purple-600 hover:text-purple-700 underline">
-                  Cookie Policy
+              <p className="text-xs text-wt-muted-2">
+                By accepting, you agree to cookies as described in our{' '}
+                <a href="/privacy-policy" className="font-medium text-wt-indigo underline-offset-2 hover:underline">
+                  Privacy Policy
                 </a>
-                . You can review and change your choices or refuse cookies at any time.
+                . You can change or refuse non-essential cookies anytime.
               </p>
             </div>
 
-            {/* Action Buttons */}
-            <div className="flex flex-col sm:flex-row gap-3 justify-end">
+            <div className="flex flex-col justify-end gap-3 sm:flex-row">
               <Button
                 variant="outline"
                 size="lg"
                 onClick={() => setShowSettings(true)}
-                className="flex items-center space-x-2"
+                className="h-11 rounded-full border-wt-border"
               >
-                <Settings className="w-4 h-4" />
+                <Settings className="h-4 w-4" />
                 Cookie settings
               </Button>
-              
+
               <Button
                 variant="ghost"
                 size="lg"
                 onClick={() => saveConsent('essential-only')}
-                className="text-gray-600 hover:text-gray-800"
+                className="h-11 rounded-full text-wt-muted hover:bg-wt-surface hover:text-wt-ink"
               >
-                Without consent continue
+                Essential only
               </Button>
-              
+
               <Button
                 size="lg"
                 onClick={() => saveConsent('all')}
-                className="bg-gradient-purple-pink text-white flex items-center space-x-2"
+                className="h-11 rounded-full bg-wt-ink text-wt-bg hover:opacity-90"
               >
-                <svg className="w-4 h-4" fill="currentColor" viewBox="0 0 20 20">
-                  <path fillRule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clipRule="evenodd" />
-                </svg>
-                All accept
+                Accept all
               </Button>
             </div>
           </div>
         </div>
       </div>
 
-      {/* Settings Modal */}
       {showSettings && (
-        <div className="fixed inset-0 bg-black/50 z-50 flex items-center justify-center p-4">
-          <div className="bg-white rounded-lg max-w-[95vw] md:max-w-2xl w-full max-h-[80vh] overflow-y-auto">
-            <div className="p-6 border-b border-gray-200">
-              <div className="flex items-center justify-between">
-                <h3 className="text-xl font-semibold text-gray-900">Cookie Settings</h3>
-                <Button
-                  variant="ghost"
-                  size="sm"
-                  onClick={() => setShowSettings(false)}
-                >
-                  <X className="w-4 h-4" />
-                </Button>
-              </div>
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-wt-ink/40 p-4">
+          <div
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby="cookie-settings-title"
+            className="max-h-[80vh] w-full max-w-[95vw] overflow-y-auto rounded-3xl border border-wt-hairline bg-wt-bg shadow-wt md:max-w-2xl"
+          >
+            <div className="flex items-center justify-between border-b border-wt-hairline p-6">
+              <h3 id="cookie-settings-title" className="text-xl font-semibold tracking-[-0.02em] text-wt-ink">
+                Cookie settings
+              </h3>
+              <Button
+                variant="ghost"
+                size="sm"
+                onClick={() => setShowSettings(false)}
+                aria-label="Close cookie settings"
+                className="rounded-full"
+              >
+                <X className="h-4 w-4" />
+              </Button>
             </div>
 
-            <div className="p-6 space-y-6">
-              {/* Essential Cookies */}
-              <div className="border border-gray-200 rounded-lg p-4">
-                <div className="flex items-center justify-between mb-2">
-                  <div>
-                    <h4 className="font-medium text-gray-900">Essential Cookies</h4>
-                    <p className="text-sm text-gray-600">Required for the site to function</p>
+            <div className="space-y-4 p-6">
+              {(
+                [
+                  {
+                    key: 'essential' as const,
+                    title: 'Essential',
+                    summary: 'Required for the site to function',
+                    detail:
+                      'Necessary for core features and security. These cannot be turned off.',
+                    disabled: true,
+                  },
+                  {
+                    key: 'analytics' as const,
+                    title: 'Analytics',
+                    summary: 'Help us understand how people use the site',
+                    detail:
+                      'Count visits and traffic sources so we can improve performance and navigation.',
+                    disabled: false,
+                  },
+                  {
+                    key: 'marketing' as const,
+                    title: 'Marketing',
+                    summary: 'Deliver more relevant advertising',
+                    detail:
+                      'May be set by advertising partners to build interest profiles across sites.',
+                    disabled: false,
+                  },
+                  {
+                    key: 'personalization' as const,
+                    title: 'Personalization',
+                    summary: 'Remember preferences and enhance features',
+                    detail:
+                      'Enable the site to remember choices you make and provide enhanced features.',
+                    disabled: false,
+                  },
+                ] as const
+              ).map((item) => (
+                <div key={item.key} className="rounded-2xl border border-wt-hairline bg-wt-surface/60 p-4">
+                  <div className="mb-2 flex items-center justify-between gap-4">
+                    <div>
+                      <h4 className="font-medium text-wt-ink">{item.title}</h4>
+                      <p className="text-sm text-wt-muted">{item.summary}</p>
+                    </div>
+                    <input
+                      type="checkbox"
+                      checked={consent[item.key]}
+                      disabled={item.disabled}
+                      aria-label={item.title}
+                      onChange={(e) =>
+                        setConsent({
+                          ...consent,
+                          [item.key]: e.target.checked,
+                        })
+                      }
+                      className="h-4 w-4 rounded border-wt-border text-wt-indigo accent-[var(--wt-indigo)]"
+                    />
                   </div>
-                  <input
-                    type="checkbox"
-                    checked={consent.essential}
-                    disabled
-                    className="w-4 h-4 text-purple-600 rounded"
-                  />
+                  <p className="text-sm text-wt-muted">{item.detail}</p>
                 </div>
-                <p className="text-sm text-gray-600">
-                  These cookies are necessary for the website to function and cannot be switched off. 
-                  They are usually only set in response to actions made by you.
-                </p>
-              </div>
-
-              {/* Analytics Cookies */}
-              <div className="border border-gray-200 rounded-lg p-4">
-                <div className="flex items-center justify-between mb-2">
-                  <div>
-                    <h4 className="font-medium text-gray-900">Analytics Cookies</h4>
-                    <p className="text-sm text-gray-600">Help us understand how visitors interact with our site</p>
-                  </div>
-                  <input
-                    type="checkbox"
-                    checked={consent.analytics}
-                    onChange={(e) => setConsent({...consent, analytics: e.target.checked})}
-                    className="w-4 h-4 text-purple-600 rounded"
-                  />
-                </div>
-                <p className="text-sm text-gray-600">
-                  Allow us to count visits and traffic sources so we can measure and improve 
-                  the performance of our site. They help us to know which pages are most and 
-                  least popular and see how visitors move around the site.
-                </p>
-              </div>
-
-              {/* Marketing Cookies */}
-              <div className="border border-gray-200 rounded-lg p-4">
-                <div className="flex items-center justify-between mb-2">
-                  <div>
-                    <h4 className="font-medium text-gray-900">Marketing Cookies</h4>
-                    <p className="text-sm text-gray-600">Used to deliver advertising relevant to you</p>
-                  </div>
-                  <input
-                    type="checkbox"
-                    checked={consent.marketing}
-                    onChange={(e) => setConsent({...consent, marketing: e.target.checked})}
-                    className="w-4 h-4 text-purple-600 rounded"
-                  />
-                </div>
-                <p className="text-sm text-gray-600">
-                  These cookies may be set through our site by our advertising partners. 
-                  They may be used by those companies to build a profile of your interests 
-                  and show you relevant adverts on other sites.
-                </p>
-              </div>
-
-              {/* Personalization Cookies */}
-              <div className="border border-gray-200 rounded-lg p-4">
-                <div className="flex items-center justify-between mb-2">
-                  <div>
-                    <h4 className="font-medium text-gray-900">Personalization Cookies</h4>
-                    <p className="text-sm text-gray-600">Allow us to remember your preferences</p>
-                  </div>
-                  <input
-                    type="checkbox"
-                    checked={consent.personalization}
-                    onChange={(e) => setConsent({...consent, personalization: e.target.checked})}
-                    className="w-4 h-4 text-purple-600 rounded"
-                  />
-                </div>
-                <p className="text-sm text-gray-600">
-                  These cookies enable the website to remember choices you make and provide 
-                  enhanced features. They may be set by us or by third-party providers 
-                  whose services we have added to our pages.
-                </p>
-              </div>
+              ))}
             </div>
 
-            <div className="p-6 border-t border-gray-200 flex justify-end space-x-3">
+            <div className="flex justify-end gap-3 border-t border-wt-hairline p-6">
               <Button
                 variant="outline"
                 onClick={() => setShowSettings(false)}
+                className="h-10 rounded-full border-wt-border"
               >
                 Cancel
               </Button>
               <Button
                 onClick={() => saveConsent('custom')}
-                className="bg-gradient-purple-pink text-white"
+                className="h-10 rounded-full bg-wt-ink text-wt-bg hover:opacity-90"
               >
-                Save Preferences
+                Save preferences
               </Button>
             </div>
           </div>

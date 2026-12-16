@@ -9,7 +9,7 @@ const brands = [
 
 export default function TrustSection() {
   return (
-    <section className="border-y border-black/[0.04] bg-white py-12 sm:py-14">
+    <section className="border-y border-wt-hairline bg-wt-bg py-12 sm:py-14">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <p className="mb-8 text-center text-[13px] font-medium text-wt-muted-2 sm:text-[14px]">
           Trusted by top cross-border sellers and integrated with
@@ -27,7 +27,7 @@ export default function TrustSection() {
             ) : (
               <span
                 key={brand.name}
-                className="text-[13px] font-semibold tracking-[0.08em] text-wt-muted-2 opacity-70 sm:text-[14px]"
+                className="text-[13px] font-semibold tracking-[0.08em] text-wt-muted-2 sm:text-[14px]"
               >
                 {brand.label}
               </span>

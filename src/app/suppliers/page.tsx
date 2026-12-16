@@ -38,7 +38,7 @@ export default function SupplierPage() {
     ];
 
     return (
-        <div className="min-h-screen">
+        <div className="min-h-screen bg-wt-bg">
             <Header />
             <main>
                 <HeroSupplierSection title={heroTitle} />

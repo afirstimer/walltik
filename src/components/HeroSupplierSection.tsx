@@ -1,44 +1,43 @@
 import { Button } from '@/components/ui/button';
 
+const APP_URL = process.env.NEXT_PUBLIC_APP_URL || 'https://dashboard.walltik.com';
 
 type HeroTitle = {
-    title1: string;
-    title2: string;
-    title3: string;
-    description: string;
-    image: string;
-    url: string;
-}
+  title1: string;
+  title2: string;
+  title3: string;
+  description: string;
+  image: string;
+  url: string;
+};
+
 type HeroSectionProps = {
-    title: HeroTitle
-}
+  title: HeroTitle;
+};
 
 export default function HeroSupplierSection({ title }: HeroSectionProps) {
-    return (
-        <section className="bg-gradient-to-br from-slate-50 to-blue-50 py-20 lg:py-32">
-            <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-                <div className="gap-12 items-center">
-                    {/* Left Content */}
-                    <div className="text-center">
-                        <h1 className="text-4xl sm:text-5xl lg:text-6xl font-bold text-gray-900 leading-tight">
-                            <span className="text-gradient">{title.title1}</span>{' '}
-                        </h1>
-
-                        <p className="mt-6 text-xl text-gray-600 leading-relaxed">
-                            {title.description}
-                        </p>
-
-                        <div className="mt-8 flex flex-col sm:flex-row gap-4 justify-center">
-                            <Button size="lg" className="bg-gradient-purple-pink text-white px-8 py-3 text-lg font-semibold hover:opacity-90">
-                                GET STARTED FREE
-                            </Button>
-                        </div>
-                        <div className="text-sm text-gray-500 self-center mt-2">
-                            14 day trial for $1 • Cancel any time
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </section>
-    );
+  return (
+    <section className="bg-wt-bg pb-16 pt-16 sm:pt-20 lg:pb-24 lg:pt-24">
+      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        <div className="mx-auto max-w-3xl text-center">
+          <h1 className="display-tight text-4xl font-semibold tracking-[-0.03em] text-wt-ink sm:text-5xl lg:text-6xl">
+            {title.title1}
+          </h1>
+          <p className="mx-auto mt-6 max-w-2xl text-lg leading-relaxed text-wt-muted">
+            {title.description}
+          </p>
+          <div className="mt-8 flex flex-col items-center justify-center gap-3">
+            <Button
+              asChild
+              size="lg"
+              className="h-12 rounded-full bg-wt-ink px-8 text-[15px] font-medium text-wt-bg hover:opacity-90"
+            >
+              <a href={title.url || APP_URL}>Start 14-Day Free Trial — $1</a>
+            </Button>
+            <p className="text-[13px] text-wt-muted-2">14-day trial for $1 · Cancel anytime</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  );
 }

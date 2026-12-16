@@ -38,7 +38,7 @@ export default function AboutUsPage() {
     ];
 
     return (
-        <div className="min-h-screen">
+        <div className="min-h-screen bg-wt-bg">
             <Header />
             <main>
                 <HeroAboutSection title={heroTitle} />
